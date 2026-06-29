@@ -1,0 +1,14 @@
+C:\Users\lord\module-1\session-1\bin\Debug\net10.0\session-1.exe
+C:\Users\lord\module-1\session-1\bin\Debug\net10.0\session-1.deps.json
+C:\Users\lord\module-1\session-1\bin\Debug\net10.0\session-1.runtimeconfig.json
+C:\Users\lord\module-1\session-1\bin\Debug\net10.0\session-1.dll
+C:\Users\lord\module-1\session-1\bin\Debug\net10.0\session-1.pdb
+C:\Users\lord\module-1\session-1\obj\Debug\net10.0\session-1.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\lord\module-1\session-1\obj\Debug\net10.0\session-1.AssemblyInfoInputs.cache
+C:\Users\lord\module-1\session-1\obj\Debug\net10.0\session-1.AssemblyInfo.cs
+C:\Users\lord\module-1\session-1\obj\Debug\net10.0\session-1.csproj.CoreCompileInputs.cache
+C:\Users\lord\module-1\session-1\obj\Debug\net10.0\session-1.dll
+C:\Users\lord\module-1\session-1\obj\Debug\net10.0\refint\session-1.dll
+C:\Users\lord\module-1\session-1\obj\Debug\net10.0\session-1.pdb
+C:\Users\lord\module-1\session-1\obj\Debug\net10.0\session-1.genruntimeconfig.cache
+C:\Users\lord\module-1\session-1\obj\Debug\net10.0\ref\session-1.dll

@@ -12,3 +12,4 @@ C:\Users\lord\module-1\session-1\obj\Debug\net10.0\refint\session-1.dll
 C:\Users\lord\module-1\session-1\obj\Debug\net10.0\session-1.pdb
 C:\Users\lord\module-1\session-1\obj\Debug\net10.0\session-1.genruntimeconfig.cache
 C:\Users\lord\module-1\session-1\obj\Debug\net10.0\ref\session-1.dll
+C:\Users\lord\module-1\session-1\obj\Debug\net10.0\session-1.sourcelink.json

@@ -1,10 +1,12 @@
 ﻿// See https://aka.ms/new-console-template for more information
+class program {
+static void Main(){
 Exercise1();
 Exercise2();
 Exercise3();
 Exercise4();
 Exercise5();
-
+}
 
 
 
@@ -114,3 +116,4 @@ Console.WriteLine($"First course: {courses[0]}");
 
 }
 
+}

@@ -1,20 +1,22 @@
-﻿// See https://aka.ms/new-console-template for more information
-class Student{
-    public string Id {set; get;}
-    public string Name {set; get;}
-    public int Age {set; get;}
-    public decimal GPA {get; set;}
+﻿class Student
+{
+    public string Id { get; set; }
+    public string Name { get; set; }
+    public int Age { get; set; }
+    public decimal GPA { get; set; }
 }
 
-class Course{
-    public string Id {set; get;}
-    public string Title {set; get;}
-    public int Capacity {set; get;}
-    
-    
+class Course
+{
+    public string Id { get; set; }
+    public string Title { get; set; }
+    public int Capacity { get; set; }
 }
-class Program{
-    static void Main(){
+
+class Program
+{
+    static void Main()
+    {
         Exercise1();
         Exercise2();
         Exercise3();
@@ -22,249 +24,271 @@ class Program{
         Exercise5();
         Exercise6();
         Exercise7();
-
-
-    }
-    static void Exercise1(){
-    List<string> courseName=["C# Essentials", "TypeScript", "ASP.NET Core", "Angular 21"];
-        Dictionary<string, Student> studentInfo= new(){
-            ["STU-001"]=new(){
-                Name="Dagmawit",
-                Age=23
-            },
-            ["STU-002"]=new(){
-                Name="Abebe",
-                Age=22
-            },
-            ["STU-003"]=new(){
-                Name="Kebede",
-                Age=24
-            }
-        };
-        Console.WriteLine("====Building Collection=====");
-        Console.WriteLine($"The first course is {courseName[0]}");
-
-        var second=studentInfo["STU-002"];
-    
-        Console.WriteLine($"Name :{second.Name}, Age :{second.Age}");
-    }
-    static void Exercise2(){
-        Console.WriteLine();
-        Console.WriteLine("====Merging Collection====");
-
-        string[] backendCourses=["C# Essentials", "ASP.NET Core", "EF Core"];
-        string[] frontendCourses=["TypeScript", "Angular 21"];
-        string[] AllCourses=["..frontendCourses", "..backendCourses", "capstone"];
-        Console.WriteLine($"The frontend courses are :{AllCourses[0]}");
-        Console.WriteLine();
-    }
-    static void Exercise3(){
-        Console.WriteLine();
-        Console.WriteLine("====LINQ====");
-
-    List<Student> student=[
-        new() { Id = "S1", Name = "Abeba", Age = 22, GPA = 3.8m },
-
-    new() { Id = "S2", Name = "Kidane", Age = 25, GPA = 2.9m },
-
-    new() { Id = "S3", Name = "Dawit", Age = 20, GPA = 3.5m },
-
-    new() { Id = "S4", Name = "Sara",  Age = 23, GPA = 1.8m },
-
-    new() { Id = "S5", Name = "Kidus", Age = 21, GPA = 3.2m },
-
-    ]; 
-
-    var HonorStudent= student.Where(s=>s.GPA>=3.0m);
-    Console.WriteLine($"The number of studets whose gpa is >3.0 is :{HonorStudent.Count()}"); 
-
-    var Honor= student.Where(s=>s.GPA>=3.5m);     
-  
-  foreach(var honor in Honor){
-    Console.WriteLine($"The name is the students who got more than 3.0 GPA :{honor.Name}");
-  }
-
-    
-    
-    var leaderBoard= student.OrderByDescending(s=>s.GPA)
-                     .Select(s=>new {s.Name, s.GPA});
-    
-  
-
-    foreach(var entry in leaderBoard){
-        Console.WriteLine($"Name :{entry.Name} , GPA: {entry.GPA}");
     }
 
-   var studentAvg= student.Average(s=>s.GPA);
-    Console.WriteLine($"The average of the total GPA is :{studentAvg}");
-
-    var studeless= student.Count(s=>s.GPA<2.0m);
-    Console.WriteLine($"Student who got less than two GPA: {studeless}");
-
-    var TopStudent= student.MaxBy(s=>s.GPA);
-    Console.WriteLine($"The top student is :{TopStudent.Name}");
-
-    var  hasProhabition=student.Any(s=>s.GPA<2.5m);
-    Console.WriteLine($"Has probation cases:{hasProhabition}");
-
-} 
-static string GetStatus(decimal gpa) => gpa switch{
-
-    >= 3.5m => "Honors",
-
-    >= 2.5m => "Good Standing",
-
-    >= 2.0m => "Probation",
-
-    _       => "Academic Warning"
-
-};
-
-static void Exercise4(){
-    Console.WriteLine();
-    Console.WriteLine("====Pattern matching====");
-    string status = GetStatus(3.5m);
-    Console.WriteLine(status);
-
-}
-static void ProcessEnrollment(Student? student, Course? course)
-{
-
-    if (student != null)
+    // ==================================================
+    // Exercise 1 - Building Collections
+    // ==================================================
+    static void Exercise1()
     {
+        Console.WriteLine("==== Building Collection ====");
 
-        if (course != null)
+        List<string> courseNames =
+        [
+            "C# Essentials",
+            "TypeScript",
+            "ASP.NET Core",
+            "Angular 21"
+        ];
+
+        Dictionary<string, Student> studentInfo = new()
         {
+            ["STU-001"] = new() { Name = "Dagmawit", Age = 23 },
+            ["STU-002"] = new() { Name = "Abebe", Age = 22 },
+            ["STU-003"] = new() { Name = "Kebede", Age = 24 }
+        };
 
-            if (course.Capacity > 0)
+        Console.WriteLine($"The first course is {courseNames[0]}");
+
+        var second = studentInfo["STU-002"];
+
+        Console.WriteLine($"Name: {second.Name}, Age: {second.Age}");
+    }
+
+    // ==================================================
+    // Exercise 2 - Merging Collections
+    // ==================================================
+    static void Exercise2()
+    {
+        Console.WriteLine("\n==== Merging Collection ====");
+
+        string[] backendCourses =
+        [
+            "C# Essentials",
+            "ASP.NET Core",
+            "EF Core"
+        ];
+
+        string[] frontendCourses =
+        [
+            "TypeScript",
+            "Angular 21"
+        ];
+
+        // If using C# 12 collection expressions:
+        string[] allCourses =
+        [
+            ..frontendCourses,
+            ..backendCourses,
+            "Capstone"
+        ];
+
+        Console.WriteLine($"The first frontend course is: {allCourses[0]}");
+    }
+
+    // ==================================================
+    // Exercise 3 - LINQ
+    // ==================================================
+    static void Exercise3()
+    {
+        Console.WriteLine("\n==== LINQ ====");
+
+        List<Student> students =
+        [
+            new() { Id = "S1", Name = "Abeba",  Age = 22, GPA = 3.8m },
+            new() { Id = "S2", Name = "Kidane", Age = 25, GPA = 2.9m },
+            new() { Id = "S3", Name = "Dawit",  Age = 20, GPA = 3.5m },
+            new() { Id = "S4", Name = "Sara",   Age = 23, GPA = 1.8m },
+            new() { Id = "S5", Name = "Kidus",  Age = 21, GPA = 3.2m }
+        ];
+
+        var honorStudents = students.Where(s => s.GPA >= 3.0m);
+
+        Console.WriteLine(
+            $"Students with GPA >= 3.0: {honorStudents.Count()}"
+        );
+
+        foreach (var student in students.Where(s => s.GPA >= 3.5m))
+        {
+            Console.WriteLine($"Honor student: {student.Name}");
+        }
+
+        var leaderboard = students
+            .OrderByDescending(s => s.GPA)
+            .Select(s => new { s.Name, s.GPA });
+
+        foreach (var entry in leaderboard)
+        {
+            Console.WriteLine($"Name: {entry.Name}, GPA: {entry.GPA}");
+        }
+
+        Console.WriteLine(
+            $"Average GPA: {students.Average(s => s.GPA)}"
+        );
+
+        Console.WriteLine(
+            $"Students below 2.0 GPA: {students.Count(s => s.GPA < 2.0m)}"
+        );
+
+        Console.WriteLine(
+            $"Top student: {students.MaxBy(s => s.GPA)?.Name}"
+        );
+
+        Console.WriteLine(
+            $"Has probation cases: {students.Any(s => s.GPA < 2.5m)}"
+        );
+    }
+
+    // ==================================================
+    // Exercise 4 - Pattern Matching
+    // ==================================================
+    static string GetStatus(decimal gpa) => gpa switch
+    {
+        >= 3.5m => "Honors",
+        >= 2.5m => "Good Standing",
+        >= 2.0m => "Probation",
+        _       => "Academic Warning"
+    };
+
+    static void Exercise4()
+    {
+        Console.WriteLine("\n==== Pattern Matching ====");
+
+        Console.WriteLine(GetStatus(3.5m));
+    }
+
+    // ==================================================
+    // Exercise 5 - Pyramid of Doom
+    // ==================================================
+    static void ProcessEnrollment(Student? student, Course? course)
+    {
+        if (student != null)
+        {
+            if (course != null)
             {
-
-                // Finally, the actual logic  buried 3 levels deep
-
-                Console.WriteLine($"Enrolling {student.Name} in {course.Title}");
-
+                if (course.Capacity > 0)
+                {
+                    Console.WriteLine(
+                        $"Enrolling {student.Name} in {course.Title}"
+                    );
+                }
             }
         }
     }
-}
 
-static void Exercise5(){
-    Console.WriteLine();
-    Console.WriteLine("====pyramid of doom====");
-    Student s = new Student
-{
-    Id = "STU-001",
-    Name = "Dagmawit",
-    Age = 23,
-    GPA = 3.8m
+    static void Exercise5()
+    {
+        Console.WriteLine("\n==== Pyramid of Doom ====");
 
-};
-    Course c= new Course{
-    Id="Csc-001",
-    Title="programming",
-    Capacity=3
-    };
-ProcessEnrollment(s,c);
+        Student student = new()
+        {
+            Id = "STU-001",
+            Name = "Dagmawit",
+            Age = 23,
+            GPA = 3.8m
+        };
 
-}
-static  void Process(Student? student, Course? course)
-{
+        Course course = new()
+        {
+            Id = "CSC-001",
+            Title = "Programming",
+            Capacity = 3
+        };
 
-    if (student is null)
-
-        throw new ArgumentNullException(nameof(student));
-
-
-    if (course is null)
-
-        throw new ArgumentNullException(nameof(course));
-
-
-    if (course.Capacity <= 0)
-
-        throw new InvalidOperationException($"Course '{course.Title}' is at full capacity.");
-
-
-    // Happy path  clean and flat
-
-    Console.WriteLine($"Enrolling {student.Name} in {course.Title}");
-
-}
-
-
-static void Exercise6(){
-Console.WriteLine();
-    Console.WriteLine("====guard clauses====");
-    Student s = new Student
-{
-    Id = "STU-001",
-    Name = "Dagmawit",
-    Age = 23,
-    GPA = 3.8m
-
-};
-    Course c= new Course{
-    Id="Csc-001",
-    Title="programming",
-    Capacity=3
-    };
-Process(s,c);    
-
-}
-
-static void Exercise7(){
-List<Student> students=[
-    new(){
-        Id = "STU-001",
-    Name = "Dagmawit",
-    Age = 23,
-    GPA = 3.0m
-
-    },
-    new(){
-        Id = "STU-001",
-    Name = "Eyob",
-    Age = 23,
-    GPA = 3.5m
-
-    },
-    new(){
-        Id = "STU-001",
-    Name = "Tsega",
-    Age = 22,
-    GPA = 3.8m
-
+        ProcessEnrollment(student, course);
     }
 
-];
-
-var grouped = students
-
-    .GroupBy(s => s.GPA switch
-
+    // ==================================================
+    // Exercise 6 - Guard Clauses
+    // ==================================================
+    static void Process(Student? student, Course? course)
     {
+        if (student is null)
+            throw new ArgumentNullException(nameof(student));
 
-        >= 3.5m => "Honors",
+        if (course is null)
+            throw new ArgumentNullException(nameof(course));
 
-        >= 2.5m => "Good Standing",
+        if (course.Capacity <= 0)
+            throw new InvalidOperationException(
+                $"Course '{course.Title}' is at full capacity."
+            );
 
-        >= 2.0m => "Probation",
+        Console.WriteLine(
+            $"Enrolling {student.Name} in {course.Title}"
+        );
+    }
 
-        _       => "Academic Warning"
+    static void Exercise6()
+    {
+        Console.WriteLine("\n==== Guard Clauses ====");
 
-    });
+        Student student = new()
+        {
+            Id = "STU-001",
+            Name = "Dagmawit",
+            Age = 23,
+            GPA = 3.8m
+        };
 
+        Course course = new()
+        {
+            Id = "CSC-001",
+            Title = "Programming",
+            Capacity = 3
+        };
 
-foreach (var group in grouped)
-{
+        Process(student, course);
+    }
 
-    Console.WriteLine($"\n{group.Key}: ({group.Count()} students)");
+    // ==================================================
+    // Exercise 7 - Grouping Students
+    // ==================================================
+    static void Exercise7()
+    {
+        Console.WriteLine("\n==== Grouping Students ====");
 
-    foreach (var student in group.OrderByDescending(s => s.GPA))
+        List<Student> students =
+        [
+            new()
+            {
+                Id = "STU-001",
+                Name = "Dagmawit",
+                Age = 23,
+                GPA = 3.0m
+            },
 
-        Console.WriteLine($"  {student.Name}: {student.GPA}");
+            new()
+            {
+                Id = "STU-002",
+                Name = "Eyob",
+                Age = 23,
+                GPA = 3.5m
+            },
 
-}
+            new()
+            {
+                Id = "STU-003",
+                Name = "Tsega",
+                Age = 22,
+                GPA = 3.8m
+            }
+        ];
 
-}
+        var grouped = students.GroupBy(s => GetStatus(s.GPA));
+
+        foreach (var group in grouped)
+        {
+            Console.WriteLine(
+                $"\n{group.Key}: ({group.Count()} students)"
+            );
+
+            foreach (var student in group.OrderByDescending(s => s.GPA))
+            {
+                Console.WriteLine(
+                    $"  {student.Name}: {student.GPA}"
+                );
+            }
+        }
+    }
 }

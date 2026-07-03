@@ -1,0 +1,15 @@
+C:\Users\lord\module-1\session-3\obj\Debug\net10.0\session-3.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\lord\module-1\session-3\obj\Debug\net10.0\session-3.AssemblyInfoInputs.cache
+C:\Users\lord\module-1\session-3\obj\Debug\net10.0\session-3.AssemblyInfo.cs
+C:\Users\lord\module-1\session-3\obj\Debug\net10.0\session-3.csproj.CoreCompileInputs.cache
+C:\Users\lord\module-1\session-3\obj\Debug\net10.0\session-3.sourcelink.json
+C:\Users\lord\module-1\session-3\bin\Debug\net10.0\session-3.exe
+C:\Users\lord\module-1\session-3\bin\Debug\net10.0\session-3.deps.json
+C:\Users\lord\module-1\session-3\bin\Debug\net10.0\session-3.runtimeconfig.json
+C:\Users\lord\module-1\session-3\bin\Debug\net10.0\session-3.dll
+C:\Users\lord\module-1\session-3\bin\Debug\net10.0\session-3.pdb
+C:\Users\lord\module-1\session-3\obj\Debug\net10.0\session-3.dll
+C:\Users\lord\module-1\session-3\obj\Debug\net10.0\refint\session-3.dll
+C:\Users\lord\module-1\session-3\obj\Debug\net10.0\session-3.pdb
+C:\Users\lord\module-1\session-3\obj\Debug\net10.0\session-3.genruntimeconfig.cache
+C:\Users\lord\module-1\session-3\obj\Debug\net10.0\ref\session-3.dll
